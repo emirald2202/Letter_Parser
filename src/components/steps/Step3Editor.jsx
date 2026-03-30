@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { ChevronRight, MousePointerClick } from "lucide-react";
 
 export function Step3Editor({ templateText, headers, onUpdateTemplate, onNext, onBack }) {

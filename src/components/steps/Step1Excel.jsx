@@ -64,8 +64,8 @@ export function Step1Excel({ onComplete, initialData = [], initialHeaders = [], 
       setPreviewData(finalData); // show all rows in scrollable view
       
       window.tempExcelData = { data: finalData, headers: cols };
-    } catch (err) {
-      setError("Error applying settings to the file data.");
+    } catch {
+      setError("Error parsing the file or invalid Header/Range parameters.");
     }
   }, [workbookSheet, headerRow, rowFilterType, customRange]);
 
@@ -84,28 +84,28 @@ export function Step1Excel({ onComplete, initialData = [], initialHeaders = [], 
         const data = new Uint8Array(e.target.result);
         const workbook = XLSX.read(data, { type: "array" });
         const sheetName = workbook.SheetNames[0];
-        const worksheet = workbook.Sheets[sheetName];
+        const sheet = workbook.Sheets[sheetName];
         
-        setWorkbookSheet(worksheet);
+        setWorkbookSheet(sheet);
         
         // Let's do a fast initial check to auto-detect header row
         // If we see it's mostly empty initially we could guess, but user can change it.
         // We'll default to 1 for simplicity and immediately apply.
-        applySettings(worksheet, 1, "all", "");
-      } catch (err) {
-        setError("Error reading the Excel file. Please check its format.");
+        applySettings(sheet, headerRow, rowFilterType, customRange);
+      } catch {
+        setError("Error parsing the Excel file. Please ensure it's a valid XLSX/CSV format.");
       }
     };
     reader.readAsArrayBuffer(file);
   };
 
-  const handleDrop = useCallback((e) => {
+  const handleDrop = (e) => {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       processFile(e.dataTransfer.files[0]);
     }
-  }, []);
+  };
 
   const handleNext = () => {
     // If we have re-parsed or newly parsed data via window.tempExcelData, use it.

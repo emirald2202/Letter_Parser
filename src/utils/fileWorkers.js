@@ -57,7 +57,7 @@ export const generateLetters = async (excelData = [], templateText = "", headers
     for (const key of possibleNameKeys) {
       const matchKey = headers.find(h => h.toLowerCase().includes(key.toLowerCase()));
       if (matchKey && row[matchKey]) {
-        baseName = String(row[matchKey]).replace(/[^a-zA-Z0-9_\-]/g, "_");
+        baseName = String(row[matchKey]).replace(/[^a-zA-Z0-9_-]/g, "_");
         break;
       }
     }
