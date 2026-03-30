@@ -6,6 +6,7 @@ export function Step5Final({ excelData, templateText, headers, generatedFiles, s
   const [isSynthesizing, setIsSynthesizing] = useState(true);
   const [downloading, setDownloading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [globalError, setGlobalError] = useState("");
   const workerRef = useRef(false);
 
   // Compile docs on mount
@@ -18,6 +19,7 @@ export function Step5Final({ excelData, templateText, headers, generatedFiles, s
     setIsSynthesizing(true);
     setProgress(0);
     setSuccess(false);
+    setGlobalError("");
 
     const startProcessing = async () => {
       try {
@@ -34,6 +36,7 @@ export function Step5Final({ excelData, templateText, headers, generatedFiles, s
 
       } catch (err) {
         console.error("Generation error:", err);
+        setGlobalError("Failed to generate letters: " + err.message);
         setIsSynthesizing(false);
       }
     };
@@ -49,7 +52,9 @@ export function Step5Final({ excelData, templateText, headers, generatedFiles, s
       setSuccess(true);
     } catch (err) {
       console.error("ZIP Error", err);
-      alert("Failed to create ZIP archive.");
+      if (err.message !== "User cancelled download") {
+        setGlobalError("Failed to create ZIP archive: " + err.message);
+      }
     } finally {
       setDownloading(false);
     }
@@ -95,6 +100,27 @@ export function Step5Final({ excelData, templateText, headers, generatedFiles, s
           </div>
 
         </div>
+      </div>
+    );
+  }
+
+  if (globalError) {
+    return (
+      <div className="animate-in fade-in zoom-in-95 duration-500 min-h-[50vh] flex flex-col items-center justify-center p-4">
+         <div className="bg-red-50 p-8 rounded-3xl shadow-lg border border-red-200 max-w-lg w-full text-center">
+           <div className="text-red-500 mb-4">
+             <Settings size={48} className="mx-auto" />
+           </div>
+           <h2 className="text-2xl font-bold text-red-800 mb-2">Generation Failed</h2>
+           <p className="text-red-600 mb-8">{globalError}</p>
+           
+           <button
+             onClick={onBack}
+             className="px-6 py-3 bg-white border border-red-200 text-red-700 font-bold rounded-xl shadow-sm hover:bg-red-50 transition-colors inline-flex items-center gap-2"
+           >
+             <ChevronLeft size={20} /> Go Back to Settings
+           </button>
+         </div>
       </div>
     );
   }

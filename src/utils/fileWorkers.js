@@ -3,9 +3,12 @@ import JSZip from "jszip";
 import { saveAs } from "file-saver";
 
 // Generate a DOCX blob from raw text
-export const createDocxBlob = async (text) => {
+export const createDocxBlob = async (text = "") => {
   // Split paragraph by newlines
   const paragraphs = text.split("\n").map(pText => {
+    if (!pText || pText.length === 0) {
+       return new Paragraph({});
+    }
     return new Paragraph({
       children: [
         new TextRun({
@@ -30,7 +33,7 @@ export const createDocxBlob = async (text) => {
 };
 
 // Main processing loop
-export const generateLetters = async (excelData, templateText, headers, progressCallback) => {
+export const generateLetters = async (excelData = [], templateText = "", headers = [], progressCallback) => {
   const generatedFiles = [];
   const total = excelData.length;
 
@@ -77,6 +80,10 @@ export const generateLetters = async (excelData, templateText, headers, progress
 
 // Zip and download
 export const downloadZip = async (generatedFiles) => {
+  if (!generatedFiles || generatedFiles.length === 0) {
+    throw new Error("No files to zip");
+  }
+
   const zip = new JSZip();
   
   generatedFiles.forEach(file => {
