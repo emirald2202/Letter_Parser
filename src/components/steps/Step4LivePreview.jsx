@@ -31,24 +31,24 @@ export function Step4LivePreview({ templateText, excelData, headers, onGenerate,
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 flex flex-col min-h-[70vh]">
-        <div className="flex justify-between items-center mb-8 pb-6 border-b border-gray-100 mt-2">
+      <div className="bg-white rounded-2xl p-4 md:p-8 shadow-sm border border-gray-100 flex flex-col min-h-[70vh]">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 pb-6 border-b border-gray-100 mt-2 gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 flex items-center gap-2">
               <PlayCircle className="text-blue-500" size={28}/> Live Letter Preview
             </h2>
-            <p className="text-gray-500 mt-2 text-lg">Verify the merged result before generating batches.</p>
+            <p className="text-gray-500 mt-2 text-sm md:text-lg">Verify the merged result before generating batches.</p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex gap-2 w-full md:w-auto">
             <button 
               onClick={onBack}
-              className="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 font-bold py-3 px-8 rounded-xl shadow-sm transition-all text-lg hover:scale-105 active:scale-95"
+              className="flex-1 md:flex-none justify-center bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 font-bold py-3 px-4 md:px-8 rounded-xl shadow-sm transition-all text-base md:text-lg hover:scale-105 active:scale-95 flex items-center"
             >
               Back
             </button>
             <button 
               onClick={onGenerate}
-              className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-xl shadow-md transition-all flex items-center gap-2 hover:scale-105 active:scale-95 text-lg"
+              className="flex-1 md:flex-none justify-center bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 md:px-8 rounded-xl shadow-md transition-all flex items-center gap-2 hover:scale-105 active:scale-95 text-base md:text-lg"
             >
               Start Generation <FastForward size={22}/>
             </button>
@@ -59,8 +59,8 @@ export function Step4LivePreview({ templateText, excelData, headers, onGenerate,
         <div className="flex-1 bg-gray-50 rounded-xl border border-gray-200 flex flex-col overflow-hidden shadow-inner">
           
           {/* Controls Header */}
-          <div className="bg-gray-100 border-b border-gray-200 p-4 flex justify-between items-center">
-            <span className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+          <div className="bg-gray-100 border-b border-gray-200 p-3 md:p-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <span className="text-xs md:text-sm font-semibold text-gray-500 uppercase tracking-wider text-center w-full sm:w-auto">
               Document View
             </span>
             
@@ -88,9 +88,9 @@ export function Step4LivePreview({ templateText, excelData, headers, onGenerate,
           </div>
 
           {/* Actual Rendered Content */}
-          <div className="p-8 md:p-12 overflow-y-auto flex-1 bg-white mx-auto w-full max-w-4xl shadow-sm border-x border-gray-50 my-4">
+          <div className="p-4 md:p-8 lg:p-12 overflow-y-auto flex-1 bg-white mx-auto w-full max-w-4xl shadow-sm border-x border-gray-50 my-2 md:my-4">
             <div 
-              className="font-serif text-lg text-gray-800 leading-relaxed"
+              className="font-serif text-base md:text-lg text-gray-800 leading-relaxed"
               dangerouslySetInnerHTML={{ __html: renderPreview() }}
             />
           </div>

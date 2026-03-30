@@ -59,34 +59,34 @@ export function Step3Editor({ templateText, headers, onUpdateTemplate, onNext, o
   };
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 h-[70vh] flex flex-col">
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 min-h-[80vh] md:h-[70vh] flex flex-col">
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 flex-1 flex flex-col overflow-hidden">
         
-        <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+        <div className="p-4 md:p-6 border-b border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center bg-gray-50/50 gap-4">
           <div>
             <h2 className="text-xl font-bold text-gray-800">Edit Template & Insert Variables</h2>
             <p className="text-sm text-gray-500 mt-1">Click or drag the column headers to insert them at your desired position.</p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex gap-2 w-full md:w-auto">
             <button 
               onClick={onBack}
-              className="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium py-2.5 px-6 rounded-xl shadow-sm transition-all hover:scale-105 active:scale-95"
+              className="flex-1 md:flex-none justify-center bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium py-2.5 px-6 rounded-xl shadow-sm transition-all hover:scale-105 active:scale-95 text-center flex items-center"
             >
               Back
             </button>
             <button 
               onClick={() => onNext(content)}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-6 rounded-xl shadow-sm transition-all flex items-center gap-2 hover:scale-105 active:scale-95"
+              className="flex-1 md:flex-none justify-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-6 rounded-xl shadow-sm transition-all flex items-center gap-2 hover:scale-105 active:scale-95 text-center"
             >
               Preview <ChevronRight size={18}/>
             </button>
           </div>
         </div>
 
-        <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+        <div className="flex-1 flex flex-col md:flex-row overflow-hidden min-h-[400px]">
           
           {/* Main Editor Section */}
-          <div className="flex-1 relative border-r border-gray-100 bg-gray-50">
+          <div className="flex-1 relative border-r border-gray-100 bg-gray-50 min-h-[300px]">
             {/* Backdrop: Displays the colored HTML */}
             <div 
               ref={backdropRef}
@@ -106,7 +106,7 @@ export function Step3Editor({ templateText, headers, onUpdateTemplate, onNext, o
           </div>
 
           {/* Sidebar: Headers Library */}
-          <div className="w-full md:w-80 bg-white p-6 flex flex-col overflow-y-auto">
+          <div className="w-full md:w-80 bg-white p-6 flex flex-col overflow-y-auto border-t md:border-t-0 border-gray-100 max-h-[300px] md:max-h-none">
             <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
               <MousePointerClick size={16} /> Data Columns
             </h3>
